@@ -4,7 +4,7 @@
 #include <cstdlib>
 #include <fstream>
 #include "data_scraper.hpp"
-#include "greedy.hpp"
+#include "tabu.hpp"
 
 int main(int argc,char* argv[]) {
 
@@ -17,15 +17,7 @@ int main(int argc,char* argv[]) {
         }
     }
     else{
-        std::cout << "Podaj sciezke do pliku: ";
-        std::getline(std::cin, file_path);
-
-        std::cout << "Podaj liczbe zadan do przetworzenia: ";
-        std::cin >> task_limit;
-        }
-        if (task_limit <= 0) {
-            std::cout << "Liczba zadan musi byc dodatnia." << std::endl;
-            return 0;
+        return 0;
     }
 
     
@@ -66,12 +58,9 @@ int main(int argc,char* argv[]) {
 
     int max_processors = header.max_nodes > 0 ? header.max_nodes : 1;
     if (!tasks.empty()) {
-        solveGreedy(tasks, max_processors);
+        solveTabu(tasks, max_processors);
     }
 
-    std::cout << "\nMaxJobs: " << header.max_jobs << std::endl;
-    std::cout << "MaxNodes: " << header.max_nodes << std::endl;
-    std::cout << "Wczytane zadania: " << tasks.size() << std::endl;
     std::ofstream res_file("resfile.txt");
     for (const auto& task : tasks) {
         res_file << task.id << " " << task.start_time << " " << task.end_time;
